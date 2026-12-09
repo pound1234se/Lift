@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор лифтов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Расчет акта по лифтам (2026 год)</h1>
+        
+        <div class="form-grid">
+            <input type="text" id="address" placeholder="Адрес" required>
+            <select id="liftType">
+                <option value="Пассажирский">Пассажирский</option>
+                <option value="Малогрузовой">Малогрузовой</option>
+            </select>
+            <input type="number" id="stops" placeholder="Остановки (этажи)" min="1" max="30" value="9">
+            <input type="number" id="year" placeholder="Год ввода" min="1950" max="2026" value="2010">
+            <select id="mode">
+                <option value="Одиночный">Одиночный</option>
+                <option value="Парный">Парный</option>
+            </select>
+            <select id="funding">
+                <option value="Бюджет">Бюджет</option>
+                <option value="Внебюджет">Внебюджет</option>
+            </select>
+            <button onclick="addLift()">+ Добавить</button>
+        </div>
+
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>Адрес</th>
+                    <th>Тип</th>
+                    <th>Этажи</th>
+                    <th>Возраст</th>
+                    <th>Режим</th>
+                    <th>Финанс.</th>
+                    <th>Без НДС</th>
+                    <th>НДС</th>
+                    <th>С НДС</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+            <tfoot id="tableFooter"></tfoot>
+        </table>
+        
+        <div class="actions">
+            <button class="btn-download" onclick="downloadCSV()">📥 Скачать CSV (Excel)</button>
+            <button class="btn-clear" onclick="clearAll()">🗑️ Очистить всё</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
