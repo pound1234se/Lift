@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор акта по лифтам</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Расчет акта по лифтам (2026 год)</h1>
+        
+        <div class="form-grid">
+            <label>Адрес
+                <input type="text" id="address" placeholder="пр-т, Партизанский, 8/7" required>
+            </label>
+            <label>Тип лифта
+                <select id="liftType">
+                    <option value="пасс.">пасс.</option>
+                    <option value="груз.">груз.</option>
+                    <option value="мгр.">мгр. (малогрузовой)</option>
+                </select>
+            </label>
+            <label>Кол-во остановок
+                <input type="number" id="stops" min="1" max="30" value="4">
+            </label>
+            <label>Год выпуска
+                <input type="number" id="year" min="1950" max="2026" value="2025">
+            </label>
+            <label>Грузоподъемность, кг
+                <input type="text" id="capacity" placeholder="-" value="-">
+            </label>
+            <label>Кол-во лифтов
+                <input type="number" id="liftCount" min="1" value="1">
+            </label>
+            <label>Режим работы
+                <select id="mode">
+                    <option value="Парный">Парный</option>
+                    <option value="Одиночный">Одиночный</option>
+                </select>
+            </label>
+            <label>ТО-1, раз в месяц
+                <input type="number" id="to1Times" min="1" max="4" value="1">
+            </label>
+            <button onclick="addRow()">+ Добавить в акт</button>
+        </div>
+
+        <div class="table-wrap">
+            <table id="resultsTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+                <tfoot id="tableFooter"></tfoot>
+            </table>
+        </div>
+        
+        <div class="actions">
+            <button class="btn-download" onclick="downloadCSV()">📥 Скачать CSV (Excel)</button>
+            <button class="btn-clear" onclick="clearAll()">🗑️ Очистить всё</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
